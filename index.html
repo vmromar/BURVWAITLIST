@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURVLAND | Nothing Stops Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #020508;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-animate {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 15s linear infinite;
+        }
+        @keyframes zeroDegreeMotion {
+            0%, 100% { transform: translateX(0) skew(0deg); opacity: 1; }
+            20% { transform: translateX(-2px) skew(-1deg); opacity: 0.9; }
+            40% { transform: translateX(2px) skew(1deg); opacity: 1; }
+            60% { transform: translateX(-1px); opacity: 0.95; }
+            80% { transform: translateX(1px); opacity: 1; }
+        }
+        .motion-effect {
+            animation: zeroDegreeMotion 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        .ice-texture {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(100,200,255,0.1) 50%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: inset 0 0 60px rgba(173, 216, 230, 0.1);
+        }
+        .pack-background {
+            background-image: url('https://files.catbox.moe/rbtm4r.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .plastic-overlay {
+            background: linear-gradient(120deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.05) 80%);
+            pointer-events: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
